@@ -1,0 +1,44 @@
+name: sync-libretv-sources
+
+# 每天北京时间 04:00（UTC 20:00）自动跑一次，也可在 Actions 页面手动触发
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取并转换源
+        env:
+          OUT_DIR: /tmp/out
+          UPSTREAM: https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/lite.json
+          EXCLUDE_ADULT: "1"
+          LIVE_URL: https://iptv-org.github.io/iptv/countries/cn.m3u
+        run: |
+          python convert.py
+          cp /tmp/out/public/sources.json ./sources.json
+          python -c "import json;d=json.load(open('sources.json'));print('点播源',len(d['sources']),'个；直播',len(d.get('liveSources',[])),'个')"
+
+      - name: 提交回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sources.json
+          if git diff --cached --quiet; then
+            echo "今天没有变化，跳过提交"
+          else
+            git commit -m "chore: 更新源列表 $(date -u +%Y-%m-%d)"
+            git push
+          fi
