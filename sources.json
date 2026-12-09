@@ -1,7 +1,7 @@
 {
   "name": "自动同步源（群晖）",
   "version": 2,
-  "updatedAt": "2026-12-08 06:43:30",
+  "updatedAt": "2026-12-09 04:39:55",
   "sources": [
     {
       "name": "🎬360资源",
@@ -121,6 +121,12 @@
       "name": "🎬电影天堂",
       "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "detail": "http://caiji.dyttzyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "🎬百度云zy",
+      "url": "https://api.apibdzy.com/api.php/provide/vod",
+      "detail": "https://bdzy1.com",
       "isAdult": false
     },
     {
