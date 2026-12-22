@@ -1,7 +1,7 @@
 {
   "name": "自动同步源（群晖）",
   "version": 2,
-  "updatedAt": "2026-12-20 23:19:54",
+  "updatedAt": "2026-12-22 02:02:08",
   "sources": [
     {
       "name": "🎬360资源",
@@ -109,12 +109,6 @@
       "name": "🎬爱奇艺",
       "url": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "🎬猫眼资源",
-      "url": "https://api.maoyanapi.top/api.php/provide/vod",
-      "detail": "https://www.maoyanzy.com",
       "isAdult": false
     },
     {
